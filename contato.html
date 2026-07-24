@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clínica Nova Vida - Contato</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Menu Lateral -->
+    <nav class="sidebar">
+      <div class="logo">
+        <h2>Clínica Nova Vida</h2>
+      </div>
+      <ul class="menu-links">
+        <li><a class="menu-link" href="index.html">Página Principal</a></li>
+        <li><a class="menu-link" href="sobre.html">Sobre a Clínica</a></li>
+        <li><a class="menu-link" href="horarios.html">Horário de Atendimento</a></li>
+        <li><a class="menu-link active" href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header header-contato">
+      <div class="header-overlay">
+        <h1>Fale Conosco</h1>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+      <section class="contact-section">
+        <!-- Coluna 1: Informações e Mapa -->
+        <div class="contact-info-block">
+          <h2>Nossos Contatos</h2>
+
+          <div class="contact-details">
+            <p>
+              <strong>Endereço</strong>
+              Rua Fictícia, 123 - Centro<br />
+              São Paulo - SP, 01000-000
+            </p>
+            <p>
+              <strong>Telefone Celular:</strong>
+              <a href="tel:+5511988887777">(11) 98888-7777</a>
+            </p>
+            <p>
+              <strong>WhatsApp:</strong>
+              <a href="https://wa.me/5511999999999" target="_blank">(11) 99999-9999</a>
+            </p>
+          </div>
+
+          <div class="map-container">
+            <!-- Iframe do Google Maps (centralizado em SP como exemplo) -->
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117036.0028881267!2d-46.71182390637768!3d-23.553974415849856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce448183a461d1%3A0x9ba94b08ff335bae!2sS%C3%A3o%20Paulo%2C%20SP!5e0!3m2!1spt-BR!2sbr!4v1715000000000!5m2!1spt-BR!2sbr"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            >
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Formulário -->
+        <div class="contact-form-block">
+          <h2>Envie sua Mensagem</h2>
+          <form action="#" method="POST" class="contact-form">
+            <div class="form-group">
+              <label for="nome">Nome Completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="seu.email@exemplo.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="assunto">Assunto</label>
+              <input
+                type="text"
+                id="assunto"
+                name="assunto"
+                placeholder="Ex: Dúvida sobre consulta"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="mensagem">Mensagem</label>
+              <textarea
+                id="mensagem"
+                name="mensagem"
+                placeholder="Escreva sua mensagem aqui..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+              <button type="reset" class="btn btn-secondary">Limpar</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <div class="footer-info">
+        <p><strong>Clínica Nova Vida</strong></p>
+        <p>Rua Fictícia, 123 - Centro, São Paulo - SP</p>
+      </div>
+      <div class="footer-social">
+        <a class="footer-link" href="https://wa.me/5511999999999" target="_blank">WhatsApp</a> |
+        <a class="footer-link" href="https://instagram.com" target="_blank">Instagram</a> |
+        <a class="footer-link" href="https://youtube.com" target="_blank">YouTube</a>
+      </div>
+    </footer>
+  </body>
+</html>

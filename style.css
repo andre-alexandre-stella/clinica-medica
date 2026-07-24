@@ -1,0 +1,466 @@
+/* Reset e Variáveis de Controle */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+:root {
+  --primary-color: hsl(190deg 100% 23%);
+  --secondary-color: hsl(181deg 88% 31%);
+  --text-color: hsl(0deg 0% 20%);
+  --bg-color: hsl(210deg 17% 98%);
+  --white: hsl(0deg 0% 100%);
+  --border-color: hsl(210deg 14% 89%);
+}
+
+/*
+   CSS Grid: A melhor prática atual para estruturar o layout:
+   - Coluna 1: 250px (Menu)
+   - Coluna 2: Restante do espaço (1fr)
+   - Linhas: Header (200px), Content (expansível 1fr), Footer (automático)
+*/
+body {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 200px 1fr auto;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* ================== MENU LATERAL ================== */
+.sidebar {
+  grid-column: 1 / 2;
+  grid-row: 1 / 4; /* Ocupa da linha 1 até o final da tela */
+  background-color: var(--primary-color);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+}
+
+.logo {
+  padding: 30px 20px;
+  text-align: center;
+  background-color: hsl(190deg 100% 18%);
+  border-bottom: 1px solid hsl(0deg 0% 100% / 10%);
+}
+
+.menu-links {
+  list-style: none;
+  padding: 20px 0;
+}
+
+.menu-link {
+  display: block;
+  padding: 15px 25px;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.menu-link:hover,
+.menu-link.active {
+  background-color: var(--secondary-color);
+  padding-left: 30px; /* Efeito sutil de interação */
+}
+
+/* ================== HEADER ================== */
+.page-header {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-overlay {
+  position: absolute;
+  inset: 0; /* Substitui top:0, left:0, right:0, bottom:0 */
+  background: hsl(190deg 100% 18% / 60%); /* Overlay com a cor da marca */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-overlay h1 {
+  color: var(--white);
+  font-size: 2.8rem;
+  letter-spacing: 1.5px;
+  text-shadow: 2px 2px 4px hsl(0deg 0% 0% / 50%);
+}
+
+/* Background de cada página */
+.header-home {
+  background-image: url('images/header-home.avif');
+}
+
+.header-sobre {
+  background-image: url('images/header-sobre.avif');
+}
+
+.header-horarios {
+  background-image: url('images/header-horarios.avif');
+}
+
+.header-contato {
+  background-image: url('images/header-contato.avif');
+}
+
+/* ================== CONTENT ================== */
+.content {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  padding: 50px;
+  background-color: var(--white);
+}
+
+/***** Página Principal *****/
+.intro h2 {
+  color: var(--primary-color);
+  margin-bottom: 25px;
+  font-size: 2rem;
+}
+
+.intro p {
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: hsl(0deg 0% 33%);
+}
+
+/***** Página Sobre *****/
+.about-section {
+  margin-bottom: 40px;
+}
+
+.about-section h2 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.about-section h3 {
+  color: var(--secondary-color);
+  margin-top: 30px;
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+.about-section p {
+  line-height: 1.8;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.values-list {
+  list-style-position: inside;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  color: var(--text-color);
+  margin-top: 15px;
+}
+
+.values-list li {
+  margin-bottom: 10px;
+}
+
+.values-list strong {
+  color: var(--primary-color);
+}
+
+/***** Página Horários *****/
+
+.schedule-section {
+  margin-bottom: 40px;
+}
+
+.schedule-section h2 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.schedule-section p {
+  line-height: 1.8;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+/* Contêiner responsivo para evitar quebra de layout no celular */
+.table-responsive {
+  overflow-x: auto;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px hsl(0deg 0% 0% / 5%);
+  border: 1px solid var(--border-color);
+}
+
+.services-table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+.services-table th,
+.services-table td {
+  padding: 18px 25px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.services-table th {
+  background-color: var(--primary-color);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1.05rem;
+  white-space: nowrap; /* Impede que o título da coluna quebre em 2 linhas */
+}
+
+.services-table td {
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+/* Centraliza os dados numéricos e de horários, preservando o alinhamento à esquerda da coluna de Serviços */
+.services-table th:not(:first-child),
+.services-table td:not(:first-child) {
+  text-align: center;
+}
+
+/* Padrão Zebra (melhora a leitura da tabela */
+.services-table tbody tr:nth-child(even) {
+  background-color: var(--bg-color);
+}
+
+/* Efeito de hover moderno para tabelas interativas */
+.services-table tbody tr:hover {
+  background-color: hsl(190deg 100% 95%);
+  transition: background-color 0.2s ease;
+}
+
+/* Remove a borda inferior da última linha para não somar com a borda do contêiner */
+.services-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Destaca visualmente a coluna de preços na tabela */
+.price-cell {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+/***** Página Contato *****/
+
+.contact-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* Coluna de informações e mapa */
+.contact-info-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-info-block h2 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.contact-details {
+  margin-bottom: 25px;
+}
+
+.contact-details p {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.contact-details strong {
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0;
+}
+
+.map-container {
+  width: 100%;
+  flex: 1; /* Preenche todo o espaço vertical restante */
+  min-height: 300px; /* Mantém uma altura mínima de segurança para o mobile */
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px hsl(0deg 0% 0% / 5%);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Coluna do formulário */
+.contact-form-block {
+  background-color: var(--bg-color);
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px hsl(0deg 0% 0% / 5%);
+}
+
+.contact-form-block h2 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid hsl(0deg 0% 80%);
+  border-radius: 4px;
+  background-color: var(--white);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Estado de foco (acessibilidade essencial) */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px hsl(181deg 88% 31% / 20%);
+}
+
+/* Botões do formulário */
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition:
+    background-color 0.3s,
+    transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+  flex: 1; /* O botão de enviar ocupa mais espaço */
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: hsl(190deg 100% 18%);
+}
+
+.btn-secondary {
+  background-color: hsl(210deg 16% 93%);
+  color: hsl(0deg 0% 27%);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: hsl(210deg 14% 89%);
+}
+
+/* Responsividade: empilha as colunas em telas menores */
+@media (width <= 992px) {
+  .contact-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================== FOOTER ================== */
+.page-footer {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+  background-color: hsl(210deg 16% 93%);
+  padding: 25px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-info p {
+  margin-bottom: 5px;
+  color: hsl(0deg 0% 27%);
+}
+
+.footer-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  margin-left: 15px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* =========== CLASSES UTILITÁRIAS ============ */
+
+/* Oculta o elemento visualmente, mas mantém acessível para leitores de tela (Acessibilidade) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+  white-space: nowrap;
+  border-width: 0;
+}
